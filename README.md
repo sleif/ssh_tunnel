@@ -27,6 +27,7 @@ This role creates a systemd based outgoing (forward, default) or reverse ssh tun
 - ssh_tunnel_user_remote # restricted user - account will be created - defaults to root
 - ssh_tunnel_user_target # restricted user - account will be created (if set and ssh_tunnel_target_host_ip is set) - defaults to root
 - storage_dir_base # local storage base
+- ssh_agent_sleep # in seconds; program logic removes the ssh-agent after main bash-script is started (systemd starts the cleanup commands in ExecStartPost directly after the ExecStart Process is successfully started); as this timing does not corelate to a successfull ssh connection to the target host this variable can be tuned to adjust for slower "build-tunnel" timings; it defaults to 1 second, which is good for most cases
 
 ## Usage
 
